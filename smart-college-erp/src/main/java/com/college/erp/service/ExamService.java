@@ -8,7 +8,7 @@ import com.college.erp.repository.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
@@ -19,21 +19,28 @@ public class ExamService {
     private final CourseRepository courseRepository;
     private final SemesterRepository semesterRepository;
     private final StudentGroupRepository studentGroupRepository;
+    private final StudentRepository studentRepository;
+    private final NotificationService notificationService;
 
     public ExamService(
             ExamRepository examRepository,
             AcademicYearRepository academicYearRepository,
             CourseRepository courseRepository,
             SemesterRepository semesterRepository,
-            StudentGroupRepository studentGroupRepository
-    ) {
+            StudentGroupRepository studentGroupRepository,
+            StudentRepository studentRepository,
+            NotificationService notificationService) {
+
         this.examRepository = examRepository;
         this.academicYearRepository = academicYearRepository;
         this.courseRepository = courseRepository;
         this.semesterRepository = semesterRepository;
         this.studentGroupRepository = studentGroupRepository;
+        this.studentRepository = studentRepository;
+        this.notificationService = notificationService;
     }
 
+    @Transactional
     public ExamResponse createExam(ExamCreateRequest request) {
 
         validateRequest(request);
@@ -89,7 +96,33 @@ public class ExamService {
         exam.setEndDate(request.getEndDate());
         exam.setMaxMarks(request.getMaxMarks());
 
-        return convertToResponse(examRepository.save(exam));
+        Exam savedExam = examRepository.save(exam);
+
+        for (Student student : studentRepository.findAll()) {
+
+            if (student.getUser() == null
+                    || student.getStudentGroup() == null) {
+                continue;
+            }
+
+            if (student.getStudentGroup().getId()
+                    .equals(studentGroup.getId())) {
+
+                notificationService.createNotification(
+                        student.getUser().getId(),
+                        "New Examination Scheduled",
+                        savedExam.getExamName()
+                                + " has been scheduled from "
+                                + savedExam.getStartDate()
+                                + " to "
+                                + savedExam.getEndDate() + ".",
+                        NotificationType.EXAM,
+                        savedExam.getId()
+                );
+            }
+        }
+
+        return convertToResponse(savedExam);
     }
 
     public List<ExamResponse> getAllExams() {

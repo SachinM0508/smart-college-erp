@@ -1,0 +1,110 @@
+package com.college.erp.dto;
+
+import com.college.erp.entity.PayrollStatus;
+import com.college.erp.entity.PayrollType;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+public class PayrollCreateRequest {
+
+    private PayrollType personType;
+    private Long personId;
+
+    private Integer payrollMonth;
+    private Integer payrollYear;
+
+    private BigDecimal basicSalary;
+    private BigDecimal allowances;
+    private BigDecimal deductions;
+
+    private PayrollStatus status;
+
+    private LocalDate paymentDate;
+    private String remarks;
+
+    public PayrollCreateRequest() {
+    }
+
+    // getters and setters
+
+    public PayrollType getPersonType() {
+        return personType;
+    }
+
+    public void setPersonType(PayrollType personType) {
+        this.personType = personType;
+    }
+
+    public Long getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(Long personId) {
+        this.personId = personId;
+    }
+
+    public Integer getPayrollMonth() {
+        return payrollMonth;
+    }
+
+    public void setPayrollMonth(Integer payrollMonth) {
+        this.payrollMonth = payrollMonth;
+    }
+
+    public Integer getPayrollYear() {
+        return payrollYear;
+    }
+
+    public void setPayrollYear(Integer payrollYear) {
+        this.payrollYear = payrollYear;
+    }
+
+    public BigDecimal getBasicSalary() {
+        return basicSalary;
+    }
+
+    public void setBasicSalary(BigDecimal basicSalary) {
+        this.basicSalary = basicSalary;
+    }
+
+    public BigDecimal getAllowances() {
+        return allowances;
+    }
+
+    public void setAllowances(BigDecimal allowances) {
+        this.allowances = allowances;
+    }
+
+    public BigDecimal getDeductions() {
+        return deductions;
+    }
+
+    public void setDeductions(BigDecimal deductions) {
+        this.deductions = deductions;
+    }
+
+    public PayrollStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(PayrollStatus status) {
+        this.status = status;
+    }
+
+    public LocalDate getPaymentDate() {
+        return paymentDate;
+    }
+
+    public void setPaymentDate(LocalDate paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
+    public String getRemarks() {
+        return remarks;
+    }
+
+    public void setRemarks(String remarks) {
+        this.remarks = remarks;
+    }
+}

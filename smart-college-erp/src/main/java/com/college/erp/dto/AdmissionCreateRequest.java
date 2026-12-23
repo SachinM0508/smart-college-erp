@@ -3,6 +3,7 @@ package com.college.erp.dto;
 import com.college.erp.entity.AdmissionType;
 import com.college.erp.entity.InstitutionType;
 import com.college.erp.entity.SeatType;
+import com.college.erp.entity.FundingCategory;
 
 import java.time.LocalDate;
 
@@ -11,6 +12,7 @@ public class AdmissionCreateRequest {
     private Long studentId;
     private Long courseId;
     private Long academicYearId;
+    private FundingCategory fundingCategory;
 
     private AdmissionType admissionType;
     private SeatType seatType;
@@ -73,6 +75,14 @@ public class AdmissionCreateRequest {
 
     public LocalDate getAdmissionDate() {
         return admissionDate;
+    }
+
+    public FundingCategory getFundingCategory() {
+        return fundingCategory;
+    }
+
+    public void setFundingCategory(FundingCategory fundingCategory) {
+        this.fundingCategory = fundingCategory;
     }
 
     public void setAdmissionDate(LocalDate admissionDate) {

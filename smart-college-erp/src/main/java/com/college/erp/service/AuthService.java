@@ -14,6 +14,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
+
     public AuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
@@ -47,4 +48,5 @@ public class AuthService {
                 token
         );
     }
+
 }

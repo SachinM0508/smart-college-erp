@@ -72,6 +72,14 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
 		</dependency>
+
+		<!-- Apache POI for Excel Export -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.4.1</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -82,5 +90,7 @@
 			</plugin>
 		</plugins>
 	</build>
+
+
 
 </project>

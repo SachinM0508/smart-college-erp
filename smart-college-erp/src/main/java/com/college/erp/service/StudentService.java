@@ -11,7 +11,8 @@ import com.college.erp.repository.StudentRepository;
 import com.college.erp.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
+import com.college.erp.entity.NotificationType;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,20 +23,24 @@ public class StudentService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final StudentGroupRepository studentGroupRepository;
+    private final NotificationService notificationService;
 
     public StudentService(
             StudentRepository studentRepository,
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
-            StudentGroupRepository studentGroupRepository) {
+            StudentGroupRepository studentGroupRepository,
+            NotificationService notificationService) {
 
         this.studentRepository = studentRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.studentGroupRepository = studentGroupRepository;
+        this.notificationService = notificationService;
     }
 
     // Create student
+    @Transactional
     public StudentResponse createStudent(StudentCreateRequest request) {
 
         // Check Student ID
@@ -110,13 +115,26 @@ public class StudentService {
             student.setStudentGroup(studentGroup);
         }
 
-
-
         student.setUser(savedUser);
 
         Student savedStudent = studentRepository.save(student);
 
+// ==========================================
+// AUTOMATIC STUDENT REGISTRATION NOTIFICATION
+// ==========================================
+
+        notificationService.notifyRole(
+                Role.ADMIN,
+                "New Student Registered",
+                "A new student, " + savedStudent.getName()
+                        + " (" + savedStudent.getStudentId()
+                        + "), has been registered successfully.",
+                NotificationType.STUDENT,
+                savedStudent.getId()
+        );
+
         return convertToResponse(savedStudent);
+
     }
 
     // Get all students
