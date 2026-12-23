@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #0f172a;
+  background-color: #071521;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: block;
+  min-width: 320px;
+}
+
+#root {
+  max-width: none;
+  text-align: left;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* ERP Glassmorphism Theme */
+
+.erp-glass {
+  background: rgba(10, 25, 40, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.erp-glass-hover {
+  transition: all 0.25s ease;
+}
+
+.erp-glass-hover:hover {
+  background: rgba(25, 45, 65, 0.85);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+/* Dark Scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #071521;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071521;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}

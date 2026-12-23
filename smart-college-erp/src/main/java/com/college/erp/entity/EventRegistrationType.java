@@ -1,4 +1,7 @@
 package com.college.erp.entity;
 
-public class EventRegistrationType {
+public enum EventRegistrationType {
+    INDIVIDUAL,
+    TEAM,
+    BOTH
 }

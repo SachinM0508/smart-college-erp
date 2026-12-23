@@ -1,4 +1,11 @@
 package com.college.erp.entity;
 
-public class EventCategory {
+public enum EventCategory {
+    TECHNICAL,
+    CULTURAL,
+    SPORTS,
+    WORKSHOP,
+    SEMINAR,
+    FEST,
+    OTHER
 }

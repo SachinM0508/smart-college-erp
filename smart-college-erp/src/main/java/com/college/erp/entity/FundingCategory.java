@@ -1,4 +1,6 @@
 package com.college.erp.entity;
 
-public class FundingCategory {
+public enum FundingCategory {
+    AIDED,
+    UNAIDED
 }

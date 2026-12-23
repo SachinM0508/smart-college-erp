@@ -10,7 +10,9 @@ import com.college.erp.repository.AcademicYearRepository;
 import com.college.erp.repository.AdmissionRepository;
 import com.college.erp.repository.CourseRepository;
 import com.college.erp.repository.StudentRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,7 +37,9 @@ public class AdmissionService {
         this.academicYearRepository = academicYearRepository;
     }
 
-    // Create admission
+    // =========================================================
+    // CREATE ADMISSION
+    // =========================================================
     public AdmissionResponse createAdmission(
             AdmissionCreateRequest request) {
 
@@ -46,7 +50,16 @@ public class AdmissionService {
 
         // One student should have only one admission
         if (admissionRepository.existsByStudentId(student.getId())) {
-            throw new RuntimeException("Admission already exists for this student");
+            throw new RuntimeException(
+                    "Admission already exists for this student");
+        }
+
+        // Funding category is required
+        if (request.getFundingCategory() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Funding category is required"
+            );
         }
 
         // Find course
@@ -69,6 +82,7 @@ public class AdmissionService {
         admission.setAdmissionType(request.getAdmissionType());
         admission.setSeatType(request.getSeatType());
         admission.setInstitutionType(request.getInstitutionType());
+        admission.setFundingCategory(request.getFundingCategory());
         admission.setAdmissionDate(request.getAdmissionDate());
 
         Admission savedAdmission =
@@ -77,23 +91,30 @@ public class AdmissionService {
         return convertToResponse(savedAdmission);
     }
 
-    // Get all admissions
+    // =========================================================
+    // GET ALL ADMISSIONS
+    // =========================================================
     public List<Admission> getAllAdmissions() {
         return admissionRepository.findAll();
     }
 
-    // Get admission by ID
+    // =========================================================
+    // GET ADMISSION BY ID
+    // =========================================================
     public Optional<Admission> getAdmissionById(Long id) {
         return admissionRepository.findById(id);
     }
 
-    // Get admission by student
+    // =========================================================
+    // GET ADMISSION BY STUDENT
+    // =========================================================
     public Optional<Admission> getAdmissionByStudentId(Long studentId) {
         return admissionRepository.findByStudentId(studentId);
     }
 
-
-    // Update admission
+    // =========================================================
+    // UPDATE ADMISSION
+    // =========================================================
     public AdmissionResponse updateAdmission(
             Long id,
             AdmissionCreateRequest request) {
@@ -102,14 +123,25 @@ public class AdmissionService {
                 .orElseThrow(() ->
                         new RuntimeException("Admission not found"));
 
+        // Funding category is required
+        if (request.getFundingCategory() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Funding category is required"
+            );
+        }
+
+        // Find student
         Student student = studentRepository.findById(request.getStudentId())
                 .orElseThrow(() ->
                         new RuntimeException("Student not found"));
 
+        // Find course
         Course course = courseRepository.findById(request.getCourseId())
                 .orElseThrow(() ->
                         new RuntimeException("Course not found"));
 
+        // Find academic year
         AcademicYear academicYear =
                 academicYearRepository.findById(request.getAcademicYearId())
                         .orElseThrow(() ->
@@ -124,12 +156,14 @@ public class AdmissionService {
                     "Admission already exists for this student");
         }
 
+        // Update admission
         admission.setStudent(student);
         admission.setCourse(course);
         admission.setAcademicYear(academicYear);
         admission.setAdmissionType(request.getAdmissionType());
         admission.setSeatType(request.getSeatType());
         admission.setInstitutionType(request.getInstitutionType());
+        admission.setFundingCategory(request.getFundingCategory());
         admission.setAdmissionDate(request.getAdmissionDate());
 
         Admission updatedAdmission =
@@ -138,7 +172,9 @@ public class AdmissionService {
         return convertToResponse(updatedAdmission);
     }
 
-    // Delete admission
+    // =========================================================
+    // DELETE ADMISSION
+    // =========================================================
     public void deleteAdmission(Long id) {
 
         Admission admission = admissionRepository.findById(id)
@@ -148,41 +184,52 @@ public class AdmissionService {
         admissionRepository.delete(admission);
     }
 
-    // Convert Entity → Response
+    // =========================================================
+    // CONVERT ENTITY → RESPONSE
+    // =========================================================
     public AdmissionResponse convertToResponse(Admission admission) {
 
         AdmissionResponse response = new AdmissionResponse();
 
         response.setId(admission.getId());
 
+        // Student details
         if (admission.getStudent() != null) {
             response.setStudentId(admission.getStudent().getId());
             response.setStudentName(admission.getStudent().getName());
         }
 
+        // Course details
         if (admission.getCourse() != null) {
             response.setCourseId(admission.getCourse().getId());
-            response.setCourseName(admission.getCourse().getCourseName());
+            response.setCourseName(
+                    admission.getCourse().getCourseName());
         }
 
+        // Academic year details
         if (admission.getAcademicYear() != null) {
             response.setAcademicYearId(
                     admission.getAcademicYear().getId());
 
-            /*
-             * IMPORTANT:
-             * This assumes AcademicYear has a field called "year".
-             * If your AcademicYear uses a different field name,
-             * we'll change this line.
-             */
             response.setAcademicYear(
                     admission.getAcademicYear().getYear());
         }
 
-        response.setAdmissionType(admission.getAdmissionType());
-        response.setSeatType(admission.getSeatType());
-        response.setInstitutionType(admission.getInstitutionType());
-        response.setAdmissionDate(admission.getAdmissionDate());
+        // Admission details
+        response.setAdmissionType(
+                admission.getAdmissionType());
+
+        response.setSeatType(
+                admission.getSeatType());
+
+        response.setInstitutionType(
+                admission.getInstitutionType());
+
+        response.setFundingCategory(
+                admission.getFundingCategory());
+
+        response.setAdmissionDate(
+                admission.getAdmissionDate());
 
         return response;
     }

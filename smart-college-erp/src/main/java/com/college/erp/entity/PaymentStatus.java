@@ -1,4 +1,8 @@
 package com.college.erp.entity;
 
-public class PaymentStatus {
+public enum PaymentStatus {
+    PENDING,
+    SUCCESS,
+    FAILED,
+    REFUNDED
 }

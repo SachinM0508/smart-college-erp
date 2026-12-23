@@ -1,6 +1,7 @@
 package com.college.erp.dto;
 
 import com.college.erp.entity.AdmissionType;
+import com.college.erp.entity.FundingCategory;
 import com.college.erp.entity.InstitutionType;
 import com.college.erp.entity.SeatType;
 
@@ -22,13 +23,11 @@ public class AdmissionResponse {
     private AdmissionType admissionType;
     private SeatType seatType;
     private InstitutionType institutionType;
+    private FundingCategory fundingCategory;
 
     private LocalDate admissionDate;
 
-    public AdmissionResponse() {
-    }
-
-    // Generate getters and setters for all fields
+    // getters and setters
 
     public Long getId() {
         return id;
@@ -108,6 +107,14 @@ public class AdmissionResponse {
 
     public void setInstitutionType(InstitutionType institutionType) {
         this.institutionType = institutionType;
+    }
+
+    public FundingCategory getFundingCategory() {
+        return fundingCategory;
+    }
+
+    public void setFundingCategory(FundingCategory fundingCategory) {
+        this.fundingCategory = fundingCategory;
     }
 
     public LocalDate getAdmissionDate() {

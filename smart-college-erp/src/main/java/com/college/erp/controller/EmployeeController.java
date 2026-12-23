@@ -1,15 +1,11 @@
 package com.college.erp.controller;
 
-import com.college.erp.entity.Employee;
-import com.college.erp.service.EmployeeService;
 import com.college.erp.dto.EmployeeCreateRequest;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 import com.college.erp.dto.EmployeeResponse;
+import com.college.erp.service.EmployeeService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.PutMapping;
-
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,24 +25,32 @@ public class EmployeeController {
     public ResponseEntity<EmployeeResponse> createEmployee(
             @RequestBody EmployeeCreateRequest request) {
 
-        EmployeeResponse savedEmployee = employeeService.createEmployee(request);
+        EmployeeResponse savedEmployee =
+                employeeService.createEmployee(request);
 
         return ResponseEntity.ok(savedEmployee);
     }
 
     // Get all employees
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public ResponseEntity<List<EmployeeResponse>> getAllEmployees() {
-        List<EmployeeResponse> employees = employeeService.getAllEmployees()
-                .stream()
-                .map(employeeService::convertToResponse)
-                .toList();
+
+        List<EmployeeResponse> employees =
+                employeeService.getAllEmployees()
+                        .stream()
+                        .map(employeeService::convertToResponse)
+                        .toList();
 
         return ResponseEntity.ok(employees);
     }
 
+    // Get employee by ID
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> getEmployeeById(@PathVariable Long id) {
+    public ResponseEntity<EmployeeResponse> getEmployeeById(
+            @PathVariable Long id) {
+
         return employeeService.getEmployeeById(id)
                 .map(employeeService::convertToResponse)
                 .map(ResponseEntity::ok)

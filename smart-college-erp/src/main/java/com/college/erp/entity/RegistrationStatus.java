@@ -1,4 +1,7 @@
 package com.college.erp.entity;
 
-public class RegistrationStatus {
+public enum RegistrationStatus {
+    REGISTERED,
+    DROPPED,
+    CANCELLED
 }

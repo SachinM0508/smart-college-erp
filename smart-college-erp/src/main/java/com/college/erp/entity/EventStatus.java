@@ -1,4 +1,9 @@
 package com.college.erp.entity;
 
-public class EventStatus {
+public enum EventStatus {
+    DRAFT,
+    PUBLISHED,
+    ONGOING,
+    COMPLETED,
+    CANCELLED
 }

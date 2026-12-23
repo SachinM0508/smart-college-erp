@@ -14,7 +14,7 @@ import com.college.erp.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.college.erp.entity.NotificationType;
 import java.util.List;
 
 @Service
@@ -25,19 +25,22 @@ public class FacultyService {
     private final DepartmentRepository departmentRepository;
     private final DesignationRepository designationRepository;
     private final PasswordEncoder passwordEncoder;
+    private final NotificationService notificationService;
 
     public FacultyService(
             FacultyRepository facultyRepository,
             UserRepository userRepository,
             DepartmentRepository departmentRepository,
             DesignationRepository designationRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            NotificationService notificationService) {
 
         this.facultyRepository = facultyRepository;
         this.userRepository = userRepository;
         this.departmentRepository = departmentRepository;
         this.designationRepository = designationRepository;
         this.passwordEncoder = passwordEncoder;
+        this.notificationService = notificationService;
     }
 
     // =========================
@@ -111,6 +114,20 @@ public class FacultyService {
         faculty.setUser(savedUser);
 
         Faculty savedFaculty = facultyRepository.save(faculty);
+
+// ==========================================
+// AUTOMATIC FACULTY REGISTRATION NOTIFICATION
+// ==========================================
+
+        notificationService.notifyRole(
+                Role.ADMIN,
+                "New Faculty Registered",
+                "A new faculty member, " + savedFaculty.getName()
+                        + " (" + savedFaculty.getFacultyId()
+                        + "), has been registered successfully.",
+                NotificationType.FACULTY,
+                savedFaculty.getId()
+        );
 
         return convertToResponse(savedFaculty);
     }

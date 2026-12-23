@@ -1,4 +1,9 @@
 package com.college.erp.entity;
 
-public class FeeStatus {
+public enum FeeStatus {
+    PENDING,
+    PARTIALLY_PAID,
+    PAID,
+    OVERDUE,
+    CANCELLED
 }

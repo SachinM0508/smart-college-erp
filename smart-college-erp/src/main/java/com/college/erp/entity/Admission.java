@@ -32,6 +32,10 @@ public class Admission {
     @Column(nullable = false)
     private SeatType seatType;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private FundingCategory fundingCategory;
+
     @Column(nullable = false)
     private LocalDate admissionDate;
 
@@ -92,6 +96,14 @@ public class Admission {
 
     public LocalDate getAdmissionDate() {
         return admissionDate;
+    }
+
+    public FundingCategory getFundingCategory() {
+        return fundingCategory;
+    }
+
+    public void setFundingCategory(FundingCategory fundingCategory) {
+        this.fundingCategory = fundingCategory;
     }
 
     public void setAdmissionDate(LocalDate admissionDate) {

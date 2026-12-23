@@ -1,4 +1,7 @@
 package com.college.erp.entity;
 
-public class ResultStatus {
+public enum ResultStatus {
+    PASS,
+    FAIL,
+    ABSENT
 }

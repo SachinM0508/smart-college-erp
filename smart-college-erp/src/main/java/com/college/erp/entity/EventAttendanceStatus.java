@@ -1,4 +1,7 @@
 package com.college.erp.entity;
 
-public class EventAttendanceStatus {
+public enum EventAttendanceStatus {
+    NOT_MARKED,
+    PRESENT,
+    ABSENT
 }

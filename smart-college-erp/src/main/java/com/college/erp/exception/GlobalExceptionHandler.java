@@ -15,9 +15,9 @@ public class GlobalExceptionHandler {
             ResourceAlreadyExistsException ex) {
 
         return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
+                .status(HttpStatus.CONFLICT)
                 .body(Map.of(
-                        "status", 400,
+                        "status", 409,
                         "message", ex.getMessage()
                 ));
     }
@@ -30,6 +30,17 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of(
                         "status", 400,
+                        "message", ex.getMessage()
+                ));
+    }
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleResourceNotFound(
+            ResourceNotFoundException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of(
+                        "status", 404,
                         "message", ex.getMessage()
                 ));
     }

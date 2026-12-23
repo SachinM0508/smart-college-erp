@@ -1,4 +1,8 @@
 package com.college.erp.entity;
 
-public class PayrollStatus {
+public enum PayrollStatus {
+    PENDING,
+    PROCESSED,
+    PAID,
+    CANCELLED
 }

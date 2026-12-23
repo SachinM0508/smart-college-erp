@@ -1,4 +1,6 @@
 package com.college.erp.entity;
 
-public class EventVisibility {
+public enum EventVisibility {
+    COLLEGE_WIDE,
+    TARGETED
 }
